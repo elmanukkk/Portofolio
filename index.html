@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Portofolio | High-Tech Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff00ff;
+            --neon-yellow: #f3e600;
+            --dark-bg: #0a0a0c;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+
+        .neon-border {
+            box-shadow: 0 0 5px var(--neon-blue), 0 0 15px var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .neon-text-blue { text-shadow: 0 0 10px var(--neon-blue); }
+        .neon-text-pink { text-shadow: 0 0 10px var(--neon-pink); }
+
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 242, 255, 0) 0%, rgba(0, 242, 255, 0.05) 50%, rgba(0, 242, 255, 0) 100%);
+            opacity: 0.1;
+            position: fixed;
+            bottom: 100%;
+            animation: scanline 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+
+        .cyber-grid {
+            background-image: linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="cyber-grid">
+    <div class="scanline"></div>
+
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-cyan-500/30">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-cyber text-xl font-bold tracking-tighter text-cyan-400">
+                CYBER<span class="text-pink-500">PORT</span>_V1.0
+            </div>
+            <div class="hidden md:flex space-x-8 font-cyber text-xs uppercase tracking-widest">
+                <a href="#hero" class="hover:text-cyan-400 transition-colors">Home</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-cyan-400 transition-colors">Career</a>
+                <a href="#blog" class="hover:text-cyan-400 transition-colors">Logs</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-4xl text-center">
+            <div class="inline-block px-3 py-1 border border-pink-500 text-pink-500 text-[10px] font-cyber mb-6 animate-pulse uppercase tracking-[0.3em]">
+                System Status: Online
+            </div>
+            <h1 class="font-cyber text-5xl md:text-7xl font-bold mb-6 neon-text-blue leading-tight">
+                SELAMAT DATANG DI <br><span class="text-pink-500">DIGITAL DOMAIN</span> SAYA
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Halo! Saya adalah seorang praktisi teknologi yang fokus membangun infrastruktur jaringan dan hardware. Saya percaya bahwa koneksi yang kuat adalah kunci masa depan.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <button onclick="window.location.href='#'" class="group relative px-8 py-3 bg-cyan-500 text-black font-cyber font-bold uppercase tracking-tighter overflow-hidden rounded-sm hover:scale-105 transition-transform">
+                    <span class="relative z-10">Ikuti Saya</span>
+                    <div class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 opacity-20"></div>
+                </button>
+                <a href="#skills" class="font-cyber text-sm text-cyan-400 hover:underline">Inisialisasi Skill ></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6 bg-black/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col items-center mb-16">
+                <h2 class="font-cyber text-3xl font-bold text-pink-500 mb-2 uppercase tracking-widest">Tech Stack & Abilities</h2>
+                <div class="h-1 w-24 bg-cyan-500"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- LAN Cable -->
+                <div class="p-6 border border-white/10 bg-white/5 rounded-lg hover:border-cyan-500 transition-all group">
+                    <i data-lucide="cable" class="w-10 h-10 text-cyan-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-cyber text-lg mb-2 text-white">LAN Infrastructure</h3>
+                    <p class="text-sm text-gray-400 italic">Mampu membuat dan menguji kabel LAN dengan standar industri untuk stabilitas data maksimal.</p>
+                </div>
+
+                <!-- PC Assembly -->
+                <div class="p-6 border border-white/10 bg-white/5 rounded-lg hover:border-pink-500 transition-all group">
+                    <i data-lucide="cpu" class="w-10 h-10 text-pink-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-cyber text-lg mb-2 text-white">PC Architecture</h3>
+                    <p class="text-sm text-gray-400 italic">Merakit PC dari nol, mulai dari office build sampai workstation high-end dengan manajemen kabel rapi.</p>
+                </div>
+
+                <!-- Mikrotik -->
+                <div class="p-6 border border-white/10 bg-white/5 rounded-lg hover:border-cyan-500 transition-all group">
+                    <i data-lucide="network" class="w-10 h-10 text-cyan-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-cyber text-lg mb-2 text-white">Mikrotik Config</h3>
+                    <p class="text-sm text-gray-400 italic">Konfigurasi routing, firewall, dan bandwidth management menggunakan OS Mikrotik.</p>
+                </div>
+
+                <!-- Access Point -->
+                <div class="p-6 border border-white/10 bg-white/5 rounded-lg hover:border-pink-500 transition-all group">
+                    <i data-lucide="wifi" class="w-10 h-10 text-pink-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-cyber text-lg mb-2 text-white">Wireless Setup</h3>
+                    <p class="text-sm text-gray-400 italic">Instalasi dan optimasi Access Point untuk jangkauan sinyal WiFi yang stabil dan luas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col items-center mb-16">
+                <h2 class="font-cyber text-3xl font-bold text-cyan-400 mb-2 uppercase tracking-widest">Mission Logs</h2>
+                <div class="h-1 w-24 bg-pink-500"></div>
+            </div>
+
+            <div class="relative border-l-2 border-cyan-500 pl-8 ml-4 md:ml-0">
+                <div class="mb-12 relative">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-cyan-500 rounded-full shadow-[0_0_15px_rgba(0,242,255,0.8)]"></div>
+                    <div class="bg-white/5 p-8 rounded-tr-3xl rounded-bl-3xl border-r-4 border-cyan-500 hover:bg-white/10 transition-colors">
+                        <span class="font-cyber text-pink-500 text-sm">FIELD INTERNSHIP (PKL)</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">BAKAMLA</h3>
+                        <p class="text-cyan-400 font-cyber text-xs mb-4 uppercase">Badan Keamanan Laut Republik Indonesia</p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Berkontribusi dalam pemeliharaan sistem jaringan dan perangkat IT di lingkungan operasional BAKAMLA. Mengasah disiplin dan ketepatan teknis dalam lingkungan yang dinamis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="py-24 px-6 bg-black/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-cyber text-3xl font-bold text-white uppercase tracking-widest">Neural Logs</h2>
+                    <p class="text-pink-500 font-cyber text-xs uppercase tracking-tighter">Documentation of all activities</p>
+                </div>
+                <button class="text-xs font-cyber text-cyan-400 hover:text-white transition-colors">Lihat Semua >> </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Item 1 -->
+                <article class="bg-zinc-900 overflow-hidden group border border-white/5 hover:border-pink-500/50 transition-all">
+                    <div class="h-48 bg-zinc-800 relative">
+                        <img src="https://placehold.co/600x400/1a1a1a/00f2ff?text=Networking+Setup" alt="Blog" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute top-4 left-4 bg-cyan-500 text-black font-cyber text-[10px] px-2 py-1">TECH</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-cyber text-lg text-white mb-2 group-hover:text-cyan-400 transition-colors">Konfigurasi Mikrotik untuk Sekolah</h4>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Hari ini saya mencoba mengimplementasikan load balancing pada router...</p>
+                        <span class="text-[10px] text-zinc-500 font-mono">21 APRIL 2024 // 14:00</span>
+                    </div>
+                </article>
+
+                <!-- Blog Item 2 -->
+                <article class="bg-zinc-900 overflow-hidden group border border-white/5 hover:border-cyan-500/50 transition-all">
+                    <div class="h-48 bg-zinc-800 relative">
+                        <img src="https://placehold.co/600x400/1a1a1a/ff00ff?text=PC+Build+Project" alt="Blog" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute top-4 left-4 bg-pink-500 text-black font-cyber text-[10px] px-2 py-1">HARDWARE</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-cyber text-lg text-white mb-2 group-hover:text-pink-400 transition-colors">Merakit PC Gaming Low Budget</h4>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Tantangan kali ini adalah merakit PC yang kompetitif dengan harga terbatas...</p>
+                        <span class="text-[10px] text-zinc-500 font-mono">15 MEI 2024 // 09:30</span>
+                    </div>
+                </article>
+
+                <!-- Blog Item 3 -->
+                <article class="bg-zinc-900 overflow-hidden group border border-white/5 hover:border-cyan-500/50 transition-all">
+                    <div class="h-48 bg-zinc-800 relative">
+                        <img src="https://placehold.co/600x400/1a1a1a/f3e600?text=PKL+Life" alt="Blog" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute top-4 left-4 bg-yellow-500 text-black font-cyber text-[10px] px-2 py-1">EXPERIENCE</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-cyber text-lg text-white mb-2 group-hover:text-yellow-400 transition-colors">Kisah Seru PKL di Bakamla</h4>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Pengalaman tak terlupakan membantu tim IT di institusi negara...</p>
+                        <span class="text-[10px] text-zinc-500 font-mono">02 JUNI 2024 // 17:45</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/10 text-center">
+        <p class="font-cyber text-[10px] text-zinc-600 tracking-widest uppercase mb-4">
+            Designed for the future by <span class="text-cyan-500">Faruq Muzakki</span>
+        </p>
+        <div class="flex justify-center space-x-6 text-zinc-500">
+            <a href="#" class="hover:text-cyan-400 transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="hover:text-cyan-400 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+            <a href="#" class="hover:text-cyan-400 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Smooth Scroll Logic
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
